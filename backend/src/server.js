@@ -18,7 +18,12 @@ app.use(helmet());
 // Restrict CORS to the configured frontend origin(s)
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .map((origin) =>
+    origin
+      .trim()
+      .replace(/^['"]|['"]$/g, '')
+      .replace(/\/+$/, '')
+  )
   .filter(Boolean);
 
 const corsOptions = {
