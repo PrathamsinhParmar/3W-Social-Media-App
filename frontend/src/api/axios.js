@@ -3,8 +3,12 @@ import axios from 'axios';
 export const TOKEN_STORAGE_KEY = 'mini_social_token';
 export const AUTH_UNAUTHORIZED_EVENT = 'auth:unauthorized';
 
+const rawApiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api')
+  .trim()
+  .replace(/\/+$/, '');
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`,
   timeout: 15000,
 });
 
